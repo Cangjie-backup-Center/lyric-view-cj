@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "lrcview",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}
