@@ -18,7 +18,7 @@
   compile-option = ""
   description = "CangjieUI Application"
   link-option = ""
-  name = "lyricview"
+  name = "lyricview4cj"
   output-type = "dynamic"
   src-dir = "."
   target-dir = ""
