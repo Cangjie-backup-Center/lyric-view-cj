@@ -1,6 +1,6 @@
 {
   "module": {
-    "name": "lyricview4cj",
+    "name": "lyricview",
     "type": "har",
     "deviceTypes": [
       "default"
