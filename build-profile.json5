@@ -39,8 +39,8 @@
       ]
     },
     {
-      "name": "lyricview4cj",
-      "srcPath": "./lyricview4cj"
+      "name": "lyricview",
+      "srcPath": "./lyricview"
     }
   ]
 }
