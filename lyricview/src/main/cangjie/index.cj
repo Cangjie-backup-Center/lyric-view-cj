@@ -5,6 +5,7 @@
 package lyricview
 
 internal import ohos.base.*
+internal import ohos.hilog.Hilog
 internal import lyricview.bean.*
 
 internal import std.collection.ArrayList

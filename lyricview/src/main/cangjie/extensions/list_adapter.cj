@@ -1,0 +1,88 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
+ */
+package lyricview.extensions
+
+class LyricLineDataSource <: IDataSource<LyricLine> {
+    public LyricLineDataSource(let data_: ArrayList<LyricLine>) {}
+
+    public var listenerOp: Option<DataChangeListener> = None
+
+    public func totalCount(): Int64 {
+        return data_.size
+    }
+
+    public func isEmpty(): Bool {
+        return this.data_.size <= 0
+    }
+
+    public func getData(index: Int64): LyricLine {
+        return data_[index]
+    }
+
+    public func addData(data: LyricLine, autoFlush!: Bool = true) {
+        return data_.append(data)
+        if (autoFlush) {
+            this.notifyDataAdd(this.data_.size - 1)
+        }
+    }
+
+    public func addDataWithIndex(data: LyricLine, index: Int64, autoFlush!: Bool = true) {
+        data_.insert(index, data)
+        if (autoFlush) {
+            this.notifyDataAdd(index)
+        }
+    }
+
+    public func addDataList(list: Array<LyricLine>, autoFlush!: Bool = true) {
+        for(i in list) {
+            this.addData(i, autoFlush: autoFlush)
+        }
+    }
+
+    public func clear(autoFlush!: Bool = true) {
+        data_.clear()
+        if (autoFlush) {
+            this.notifyDataReload()
+        }
+    }
+
+    public func removeData(data: LyricLine, autoFlush!: Bool = true) {
+        var index: Int64 = 0
+        for(i in 0..data_.size) {
+            if(data_[i].toString() == data.toString()) {
+                index = i
+            }
+        }
+
+        if (index >= 0) {
+            this.data_.remove(index)
+            if (autoFlush) {
+                this.notifyDataDelete(index)
+            }
+        }
+    }
+
+    public func notifyDataAdd(index: Int64) {
+        let listener: DataChangeListener = listenerOp.getOrThrow()
+        listener.onDataAdd(index)
+    }
+
+    public func notifyDataDelete(index: Int64) {
+        let listener: DataChangeListener = listenerOp.getOrThrow()
+        listener.onDataDelete(index)
+    }
+
+    public func notifyDataReload() {
+        let listener: DataChangeListener = listenerOp.getOrThrow()
+        listener.onDataReloaded()
+    }
+
+    public func onRegisterDataChangeListener(listener: DataChangeListener): Unit {
+        listenerOp = listener
+    }
+
+    public func onUnregisterDataChangeListener(listener: DataChangeListener): Unit {
+        listenerOp = None
+    }
+}

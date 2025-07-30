@@ -57,4 +57,8 @@ public open class LyricLine {
         return this
     }
 
+    public func toString(): String {
+        return "text:${this.text} secondText:${secondText} beginTime:${beginTime} nextTime:${nextTime}"
+    }
+
 }
