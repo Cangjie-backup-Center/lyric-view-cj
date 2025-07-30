@@ -5,10 +5,10 @@ package lyricview
 
 let DEFAULT_LINE_SPACE: Float64 = 16.0
 let DEFAULT_TEXT_SIZE: Float64 = 18.0
-let DEFAULT_HIGHLIGHT_SCALE: Float64 = 1.2
+let DEFAULT_HIGHLIGHT_SCALE: Float32 = 1.2
 let DEFAULT_TEXT_COLOR: Color = Color(80000000)
 let DEFAULT_HIGHLIGHT_COLOR: Color = Color.BLACK
-let DEFAULT_ANIM_DURATION: Int32 = 300
+let DEFAULT_ANIM_DURATION: Int64 = 300
 let DEFAULT_CACHE_SIZE: Int64 = 4
 
 public class LyricController {
@@ -16,9 +16,9 @@ public class LyricController {
     private var textColor: Color = DEFAULT_TEXT_COLOR
     private var textSize: Float64 = DEFAULT_TEXT_SIZE
     private var highlightColor: Color = DEFAULT_HIGHLIGHT_COLOR
-    private var highlightScale: Float64 = DEFAULT_HIGHLIGHT_SCALE
+    private var highlightScale: Float32 = DEFAULT_HIGHLIGHT_SCALE
     private var lineSpace: Float64 = DEFAULT_LINE_SPACE
-    private var animDuration: Int32 = DEFAULT_ANIM_DURATION
+    private var animDuration: Int64 = DEFAULT_ANIM_DURATION
     private var cacheSize: Int64 = DEFAULT_CACHE_SIZE
     private var isBold: Bool = true
     private var emptyHint: String = "--"
@@ -30,7 +30,7 @@ public class LyricController {
     /**
      *  Listener to observe the media position changed.
      */
-    var onPositionChangedListener: (position: Float64) -> Unit = { position => }
+    var onPositionChangedListener: (position: Int64) -> Unit = { position => }
     /**
      *  Listener to observe the user config changed.
      */
@@ -40,7 +40,7 @@ public class LyricController {
      * Update the current position of media player to refresh the lyric view.
      * @param mediaPosition The current position of media player.
      */
-    public func updatePosition(mediaPosition: Float64) {
+    public func updatePosition(mediaPosition: Int64) {
         this.onPositionChangedListener(mediaPosition)
     }
 
@@ -125,7 +125,7 @@ public class LyricController {
      * @param scale The scale of focused lyric.
      * @returns LyricConfig
      */
-    public func setHighlightScale(scale: Float64): LyricController {
+    public func setHighlightScale(scale: Float32): LyricController {
         this.highlightScale = scale
         this.onInvalidated(true)
         return this
@@ -135,7 +135,7 @@ public class LyricController {
      * Get the scale of focused lyric.
      * @returns The scale of focused lyric.
      */
-    public func getHighlightScale(): Float64 {
+    public func getHighlightScale(): Float32 {
         return this.highlightScale
     }
 
@@ -182,7 +182,7 @@ public class LyricController {
      * @param duration The duration of translate animation.
      * @returns LyricConfig
      */
-    public func setAnimationDuration(duration: Int32): LyricController {
+    public func setAnimationDuration(duration: Int64): LyricController {
         this.animDuration = duration
         return this
     }
@@ -191,7 +191,7 @@ public class LyricController {
      * Get the duration of translate animation.
      * @returns The duration of translate animation.
      */
-    public func getAnimationDuration(): Int32 {
+    public func getAnimationDuration(): Int64 {
         return this.animDuration
     }
 

@@ -3,7 +3,7 @@
  */
 package lyricview.extensions
 
-class LyricLineDataSource <: IDataSource<LyricLine> {
+public class LyricLineDataSource <: IDataSource<LyricLine> {
     public LyricLineDataSource(let data_: ArrayList<LyricLine>) {}
 
     public var listenerOp: Option<DataChangeListener> = None
