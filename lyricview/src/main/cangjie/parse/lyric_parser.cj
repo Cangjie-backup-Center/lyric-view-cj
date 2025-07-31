@@ -9,7 +9,10 @@ public class LyricParser <: IParser {
 
     // [ti:镜听][ar:刀郎][al:山歌寥哉][by:刀郎音乐工作室][offset:0][00:00.00]作词：刀郎[00:01.50]作曲：刀郎[00:03.20]制作人：刀郎[00:05.80]编曲：刀郎[00:08.30][00:19.00]因为梦没有留下种子镜光嘲笑她的发丝
     public func parse(source: String, abilityContext!: ?AbilityContext = Option<AbilityContext>.None): Lyric {
-        let size: Int64 = source.size
+        if(source.isEmpty()) {
+            Hilog.error(0x000000,"lyric","The lyrics are empty!")
+            return Lyric()
+        }
         let newDatas: Array<String> = source.split('[', removeEmpty: true)
 
         var firstLyric: ArrayList<String> = ArrayList<String>()
@@ -44,6 +47,10 @@ public class LyricParser <: IParser {
     // [01:05.49]看不穿 是你失落的魂魄
 
     public func parse(text: Array<String>): Lyric {
+        if(text.size == 0) {
+            Hilog.error(0x000000,"lyric","The lyrics are empty!")
+            return Lyric()
+        }
         var lyricLines: ArrayList<LyricLine> = ArrayList<LyricLine>()
         var title = ""
         var artist = ""
@@ -132,6 +139,10 @@ public class LyricParser <: IParser {
 
     private func parseTimeline(timeString: String): Int64 {
         // 00:00.50
+        if(!timeString.contains(":")) {
+            Hilog.error(0x000000,"lyric","The lyrics format is not standardized.")
+            return -1
+        }
         let timeStringList: Array<String> = timeString.split(':')
         let minuteString: String = timeStringList[0] //00
         let minute: Int64 = Int64.parse(minuteString)
