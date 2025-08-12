@@ -31,9 +31,7 @@ public class LyricParser <: IParser {
             } else {
                 secondLyric.append(line)
             }
-
         }
-
         return this.parse(firstLyric.toArray(), secondLyric.toArray())
     }
 

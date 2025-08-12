@@ -11,3 +11,8 @@ internal import ohos.hilog.Hilog
 internal import lyricview.bean.*
 internal import lyricview.extensions.*
 internal import lyricview.parse.*
+internal import lyricview.view.*
+
+internal import std.sync.*
+internal import std.math.*
+internal import std.time.*

@@ -20,6 +20,10 @@ public class LyricLineDataSource <: IDataSource<LyricLine> {
         return data_[index]
     }
 
+    public func getLyricLineData(): ArrayList<LyricLine> {
+        return data_
+    }
+
     public func addData(data: LyricLine, autoFlush!: Bool = true) {
         return data_.append(data)
         if (autoFlush) {
@@ -74,8 +78,10 @@ public class LyricLineDataSource <: IDataSource<LyricLine> {
     }
 
     public func notifyDataReload() {
-        let listener: DataChangeListener = listenerOp.getOrThrow()
-        listener.onDataReloaded()
+        if(!listenerOp.isNone()){
+            let listener: DataChangeListener = listenerOp.getOrThrow()
+            listener.onDataReloaded()
+        }
     }
 
     public func onRegisterDataChangeListener(listener: DataChangeListener): Unit {

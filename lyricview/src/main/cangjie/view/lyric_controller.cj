@@ -1,15 +1,15 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-package lyricview
+package lyricview.view
 
 let DEFAULT_LINE_SPACE: Float64 = 16.0
 let DEFAULT_TEXT_SIZE: Float64 = 18.0
 let DEFAULT_HIGHLIGHT_SCALE: Float32 = 1.2
 let DEFAULT_TEXT_COLOR: Color = Color(80000000)
 let DEFAULT_HIGHLIGHT_COLOR: Color = Color.BLACK
-let DEFAULT_ANIM_DURATION: Int64 = 300
-let DEFAULT_CACHE_SIZE: Int64 = 4
+let DEFAULT_ANIM_DURATION: Int32 = 300
+let DEFAULT_CACHE_SIZE: Int32 = 4
 
 public class LyricController {
     private var lyric: ?Lyric = Option<Lyric>.None
@@ -18,15 +18,15 @@ public class LyricController {
     private var highlightColor: Color = DEFAULT_HIGHLIGHT_COLOR
     private var highlightScale: Float32 = DEFAULT_HIGHLIGHT_SCALE
     private var lineSpace: Float64 = DEFAULT_LINE_SPACE
-    private var animDuration: Int64 = DEFAULT_ANIM_DURATION
-    private var cacheSize: Int64 = DEFAULT_CACHE_SIZE
+    private var animDuration: Int32 = DEFAULT_ANIM_DURATION
+    private var cacheSize: Int32 = DEFAULT_CACHE_SIZE
     private var isBold: Bool = true
     private var emptyHint: String = "--"
     private var alignMode: AlignMode = AlignMode.Center
     /**
      *  Listener to observe the lyric data set changed.
      */
-    var onDataChangedListener: (lyric: Lyric) -> Unit = {lyric => }
+    var onDataChangedListener: (lyric: ?Lyric) -> Unit = {lyric => }
     /**
      *  Listener to observe the media position changed.
      */
@@ -49,7 +49,7 @@ public class LyricController {
      * @param lyric The lyric datasource.
      * @returns LyricConfig
      */
-    public func setLyric(lyric: Lyric): LyricController {
+    public func setLyric(lyric: ?Lyric): LyricController {
         this.lyric = lyric
         this.onDataChangedListener(lyric)
         return this
@@ -182,7 +182,7 @@ public class LyricController {
      * @param duration The duration of translate animation.
      * @returns LyricConfig
      */
-    public func setAnimationDuration(duration: Int64): LyricController {
+    public func setAnimationDuration(duration: Int32): LyricController {
         this.animDuration = duration
         return this
     }
@@ -191,7 +191,7 @@ public class LyricController {
      * Get the duration of translate animation.
      * @returns The duration of translate animation.
      */
-    public func getAnimationDuration(): Int64 {
+    public func getAnimationDuration(): Int32 {
         return this.animDuration
     }
 
@@ -201,7 +201,7 @@ public class LyricController {
      * @param cacheSize The size of lyric lines to draw out of top and bottom.
      * @returns LyricConfig
      */
-    public func setCacheSize(cacheSize: Int64): LyricController {
+    public func setCacheSize(cacheSize: Int32): LyricController {
         this.cacheSize = cacheSize
         this.onInvalidated(false)
         return this
@@ -211,7 +211,7 @@ public class LyricController {
      * Get the size of lyric lines to draw out of top and bottom.
      * @returns The size of lyric lines to draw out of top and bottom.
      */
-    public func getCacheSize(): Int64 {
+    public func getCacheSize(): Int32 {
         return this.cacheSize
     }
 
