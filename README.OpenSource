@@ -1,11 +1,11 @@
 [
-{
-"Name": "lrcview",
-"License": "Apache License",
-"License File": " LICENSE ",
-"Version Number": "1.0.0",
-"Owner": "",
-"Upstream URL": "https://github.com/wangchenyan/lrcview",
-"Description": "A lyric component associated with the music player"
-}
+    {
+    "Name": "lrcview",
+    "License": "Apache License",
+    "License File": " LICENSE ",
+    "Version Number": "2.0",
+    "Owner": "",
+    "Upstream URL": "https://github.com/wangchenyan/lrcview",
+    "Description": "A lyric component associated with the music player"
+    }
 ]
