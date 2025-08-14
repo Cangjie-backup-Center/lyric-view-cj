@@ -30,7 +30,7 @@ import ohos_app_cangjie_entry.pages.*
 @Entry
 @Component
 class EntryView {
-    var simpleList: Array<String> = ["TestCase", "LyricViewTestCase"]
+    var simpleList: Array<String> = ["TestCase", "LyricViewTestCase", "TestLyricViewCase"]
     func build() {
         Row {
             Column {

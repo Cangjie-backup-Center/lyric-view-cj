@@ -324,13 +324,13 @@ public class LyricController {
      * 参数 duration - 歌词滚动动效时长
      * 返回值 LyricController - LyricView 组件控制器
      */
-    public func setAnimationDuration(duration: Int64): LyricController 
+    public func setAnimationDuration(duration: Int32): LyricController 
 
     /**
      * 获取歌词滚动时长
-     * 返回值 Int64 - 歌词滚动时长
+     * 返回值 Int32 - 歌词滚动时长
      */
-    public func getAnimationDuration(): Int64 
+    public func getAnimationDuration(): Int32 
 
     /**
      * 设置歌词绘制的缓存量，在屏幕外会预绘制一定数量的歌词，提升上下滑动的显示性能，默认为 4 行。
@@ -338,13 +338,13 @@ public class LyricController {
      * 参数 cacheSize - 歌词绘制的缓存量
      * 返回值 LyricController - LyricView 组件控制器
      */
-    public func setCacheSize(cacheSize: Int64): LyricController 
+    public func setCacheSize(cacheSize: Int32): LyricController 
 
     /**
      * 获取歌词绘制的缓存量
-     * 返回值 Int64 - 歌词绘制的缓存量
+     * 返回值 Int32 - 歌词绘制的缓存量
      */
-    public func getCacheSize(): Int64
+    public func getCacheSize(): Int32
 
     /**
      * 设置无歌词时的提示语，默认为`--`。
@@ -402,5 +402,29 @@ public class LyricHelper {
      * 返回值 String - 当前歌词行文本
      */
     public func getLyric(position: Int64): String
+}
+```
+#### 1.1.3 LyricView
+
+```cangjie
+@Component
+public class LyricView {
+// 歌词组件控制器   
+@State var controller:LyricController = LyricController()
+
+    // 是否支持滑动歌词 seek 操作，默认 true 
+    @State var enableSeek: Bool 
+
+    //  滑动歌词 seek 界面的按钮和文本颜色，默认 0x000000
+    @State var seekUIColor: Color
+
+    // 滑动歌词 seek 界面的中间定位线颜色，默认 0x000000           
+    @State var seekLineColor: Color
+
+    // 滑动歌词 seek 样式，默认 listItem            
+    @State var seekUIStyle: String        
+
+    // 滑动歌词 seek 回调，返回 true 表示用户消费该事件   
+    @State var onSeekAction: (position: Int64) -> Bool         
 }
 ```
