@@ -210,6 +210,7 @@ public class LyricController {
     
     /**
      * 设置歌词内容，需要通过提供的 LyricParser 或者自定义 IParser 解析歌词。
+     * 将歌词内容设置给监听器
      *
      * 参数 lyric - 歌词
      * 返回值 LyricController - LyricView 组件控制器
@@ -218,6 +219,7 @@ public class LyricController {
 
     /**
      * 更新媒体播放进度，组件会自动刷新歌词显示。
+     * 通过更新监听器内容实现
      *
      * 参数 mediaPosition - 媒体播放进度(单位 ms)
      * 返回值 Unit
@@ -232,7 +234,7 @@ public class LyricController {
     public func getLyric(): ?Lyric
 
     /**
-     * 设置歌词文本普通颜色，默认为黑色。
+     * 设置歌词文本普通颜色，默认为灰白。
      *
      * 参数 color -  文本普通颜色
      * 返回值 LyricController - LyricView 组件控制器
@@ -240,7 +242,7 @@ public class LyricController {
     public func setTextColor(color: Color): LyricController 
 
     /**
-     * 获取歌词文本普通颜色，默认为黑色。
+     * 获取歌词文本普通颜色，默认为灰白。
      *
      * 返回值 Color - 歌词文本普通颜色
      */
@@ -262,7 +264,7 @@ public class LyricController {
     public func getTextSize(): Float64
 
     /**
-     * 设置歌词文本聚焦颜色，当前播放的歌词属于聚焦状态，默认为黑色。
+     * 设置歌词文本聚焦颜色，当前播放的歌词属于聚焦状态，默认为灰白。
      *
      * 参数 color - 歌词文本聚焦颜色
      * 返回值 LyricController - LyricView 组件控制器
@@ -291,6 +293,7 @@ public class LyricController {
 
     /**
      * 设置焦点歌词是否加粗，默认 true
+     * 这个属于默认值
      *
      * 参数 isBold - 是否加粗
      * 返回值 LyricController - LyricView 组件控制器
@@ -324,13 +327,13 @@ public class LyricController {
      * 参数 duration - 歌词滚动动效时长
      * 返回值 LyricController - LyricView 组件控制器
      */
-    public func setAnimationDuration(duration: Int64): LyricController 
+    public func setAnimationDuration(duration: Int32): LyricController 
 
     /**
      * 获取歌词滚动时长
-     * 返回值 Int64 - 歌词滚动时长
+     * 返回值 Int32 - 歌词滚动时长
      */
-    public func getAnimationDuration(): Int64 
+    public func getAnimationDuration(): Int32 
 
     /**
      * 设置歌词绘制的缓存量，在屏幕外会预绘制一定数量的歌词，提升上下滑动的显示性能，默认为 4 行。
@@ -338,13 +341,13 @@ public class LyricController {
      * 参数 cacheSize - 歌词绘制的缓存量
      * 返回值 LyricController - LyricView 组件控制器
      */
-    public func setCacheSize(cacheSize: Int64): LyricController 
+    public func setCacheSize(cacheSize: Int32): LyricController 
 
     /**
      * 获取歌词绘制的缓存量
-     * 返回值 Int64 - 歌词绘制的缓存量
+     * 返回值 Int32 - 歌词绘制的缓存量
      */
-    public func getCacheSize(): Int64
+    public func getCacheSize(): Int32
 
     /**
      * 设置无歌词时的提示语，默认为`--`。
@@ -373,12 +376,7 @@ public class LyricController {
      *
      * 返回值 AlignMode - 歌词显示模式
      */
-    public func getAlignMode(): AlignMode 
-
-    /**
-     * 主动刷新重绘
-     */
-    public func invalidate()
+    public func getAlignMode(): AlignMode
 }
 ```
 #### 1.1.6 LyricHelper 歌词工具类
@@ -402,5 +400,29 @@ public class LyricHelper {
      * 返回值 String - 当前歌词行文本
      */
     public func getLyric(position: Int64): String
+}
+```
+#### 1.1.3 LyricView
+
+```cangjie
+@Component
+public class LyricView {
+// 歌词组件控制器   
+@State var controller:LyricController = LyricController()
+
+    // 是否支持滑动歌词 seek 操作，默认 true 
+    @State var enableSeek: Bool 
+
+    //  滑动歌词 seek 界面的按钮和文本颜色，默认 0x000000
+    @State var seekUIColor: Color
+
+    // 滑动歌词 seek 界面的中间定位线颜色，默认 0x000000           
+    @State var seekLineColor: Color
+
+    // 滑动歌词 seek 样式，默认 listItem            
+    @State var seekUIStyle: String        
+
+    // 滑动歌词 seek 回调，返回 true 表示用户消费该事件   
+    @State var onSeekAction: (position: Int64) -> Bool         
 }
 ```

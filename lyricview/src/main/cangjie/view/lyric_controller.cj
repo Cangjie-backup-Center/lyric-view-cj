@@ -3,6 +3,8 @@
  */
 package lyricview.view
 
+import ohos.state_macro_manage.*
+
 let DEFAULT_LINE_SPACE: Float64 = 16.0
 let DEFAULT_TEXT_SIZE: Float64 = 18.0
 let DEFAULT_HIGHLIGHT_SCALE: Float32 = 1.2
@@ -23,10 +25,18 @@ public class LyricController {
     private var isBold: Bool = true
     private var emptyHint: String = "--"
     private var alignMode: AlignMode = AlignMode.Center
+    @State
+    var mediaPositionT: Int64 = 0
+
+    private var timerInstance: ?Timer = None
+
+    var emptyDuration: Int64 = 60 * 1000
+
     /**
      *  Listener to observe the lyric data set changed.
      */
     var onDataChangedListener: (lyric: ?Lyric) -> Unit = {lyric => }
+
     /**
      *  Listener to observe the media position changed.
      */
@@ -253,10 +263,43 @@ public class LyricController {
         return this.alignMode
     }
 
+    public func getMediaPositionT(): Int64 {
+        return this.mediaPositionT
+    }
+
+    public func setMediaPositionT(timerInstance: Int64): LyricController {
+        this.mediaPositionT = timerInstance
+        return this
+    }
+
     /**
-     * Invalidate the ui by user, this will not reLayout, just do draw.
+     * The callback function writes the progress bar time.
      */
-    public func invalidate() {
-        this.onInvalidated(false)
+    public func cbFn(): Unit {
+        getMediaPositionT()
+    }
+
+    /**
+     * Timer processing lyrics scrolling.
+     */
+    public func lyricsScrolling(cbFn: (Int64) -> Unit):?Timer {
+        this.mediaPositionT = 0
+        this.timerInstance = Timer.repeat(Duration.Zero, 1 * Duration.second,
+            {
+                => spawn(Main) {
+                    this.mediaPositionT += 1000
+                    updatePosition(this.mediaPositionT)
+                    let endDuration = if (this.lyric.isNone()) {
+                        this.emptyDuration
+                    } else {
+                        getLyric().getOrThrow().getLyricList()[getLyric().getOrThrow().getLyricList().size - 1].getBeginTime()
+                    }
+                    if (this.mediaPositionT >= endDuration + 1000) {
+                        this.timerInstance.getOrThrow().cancel()
+                    }
+                    cbFn(this.mediaPositionT)
+                }
+            })
+        return this.timerInstance
     }
 }
