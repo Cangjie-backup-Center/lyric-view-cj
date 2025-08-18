@@ -210,6 +210,7 @@ public class LyricController {
     
     /**
      * 设置歌词内容，需要通过提供的 LyricParser 或者自定义 IParser 解析歌词。
+     * 将歌词内容设置给监听器
      *
      * 参数 lyric - 歌词
      * 返回值 LyricController - LyricView 组件控制器
@@ -218,6 +219,7 @@ public class LyricController {
 
     /**
      * 更新媒体播放进度，组件会自动刷新歌词显示。
+     * 通过更新监听器内容实现
      *
      * 参数 mediaPosition - 媒体播放进度(单位 ms)
      * 返回值 Unit
@@ -232,7 +234,7 @@ public class LyricController {
     public func getLyric(): ?Lyric
 
     /**
-     * 设置歌词文本普通颜色，默认为黑色。
+     * 设置歌词文本普通颜色，默认为灰白。
      *
      * 参数 color -  文本普通颜色
      * 返回值 LyricController - LyricView 组件控制器
@@ -240,7 +242,7 @@ public class LyricController {
     public func setTextColor(color: Color): LyricController 
 
     /**
-     * 获取歌词文本普通颜色，默认为黑色。
+     * 获取歌词文本普通颜色，默认为灰白。
      *
      * 返回值 Color - 歌词文本普通颜色
      */
@@ -262,7 +264,7 @@ public class LyricController {
     public func getTextSize(): Float64
 
     /**
-     * 设置歌词文本聚焦颜色，当前播放的歌词属于聚焦状态，默认为黑色。
+     * 设置歌词文本聚焦颜色，当前播放的歌词属于聚焦状态，默认为灰白。
      *
      * 参数 color - 歌词文本聚焦颜色
      * 返回值 LyricController - LyricView 组件控制器
@@ -291,6 +293,7 @@ public class LyricController {
 
     /**
      * 设置焦点歌词是否加粗，默认 true
+     * 这个属于默认值
      *
      * 参数 isBold - 是否加粗
      * 返回值 LyricController - LyricView 组件控制器
@@ -373,12 +376,7 @@ public class LyricController {
      *
      * 返回值 AlignMode - 歌词显示模式
      */
-    public func getAlignMode(): AlignMode 
-
-    /**
-     * 主动刷新重绘
-     */
-    public func invalidate()
+    public func getAlignMode(): AlignMode
 }
 ```
 #### 1.1.6 LyricHelper 歌词工具类
