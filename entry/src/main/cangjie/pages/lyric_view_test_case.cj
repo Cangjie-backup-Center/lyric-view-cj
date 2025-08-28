@@ -6,6 +6,7 @@ package ohos_app_cangjie_entry.pages
 import ohos.state_macro_manage.*
 import ohos.component.*
 import cj_res_entry.app
+import std.collection.ArrayList
 
 @Entry
 @Component
@@ -85,10 +86,12 @@ class LyricViewTestCase {
                                 =>
                                 this.testIndex++
                                 this.lyric = this.parser.parse(testLrcArray)
-                                this.title = this.lyric.getOrThrow().getTitle()
-                                this.lyricController.setLyric(this.lyric.getOrThrow())
-                                if (!this.timerInstance.isNone()) {
-                                    this.timerInstance.getOrThrow().cancel()
+                                if (let Some(currentLyric) <- this.lyric) {
+                                    this.title = currentLyric.getTitle()
+                                    this.lyricController.setLyric(currentLyric)
+                                }
+                                if (let Some(timerInstance) <- this.timerInstance) {
+                                    timerInstance.cancel()
                                 }
                                 this.mediaPosition = 0
                                 this.timerInstance = this.lyricController.lyricsScrolling(cbFn)
@@ -146,8 +149,8 @@ class LyricViewTestCase {
 
             Slider(
                 style: SliderStyle.InSet,
-                max: if (!this.lyric.isNone()) {
-                    Float64(this.lyric.getOrThrow().getLyricList()[this.lyric.getOrThrow().getLyricList().size - 1].getBeginTime())
+                max: if (let Some(lyric) <- this.lyric) {
+                    Float64(lyric.getLyricList()[lyric.getLyricList().size - 1].getBeginTime())
                 } else {
                     Float64(this.emptyDuration)
                 },

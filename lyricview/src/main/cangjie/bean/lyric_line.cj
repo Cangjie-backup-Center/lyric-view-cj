@@ -14,7 +14,7 @@ public open class LyricLine {
      * @param beginTime The begin timestamp of this lyric line.
      * @param nextTime The begin timestamp of the next lyric line.
      */
-    public init(text: String, secondText: String, beginTime: Int64, nextTime: Int64) {
+    protected init(text: String, secondText: String, beginTime: Int64, nextTime: Int64) {
         this.text = text
         this.secondText = secondText
         this.beginTime = beginTime

@@ -209,15 +209,11 @@ public class LyricView {
 
     private func getLyricsContent(lyricLine: LyricLine): String {
         var lyricsContent: String
-        if(!lyricLine.getText().isEmpty()){
-            if (!lyricLine.getSecondText().isEmpty()) {
-                lyricsContent = lyricLine.getText() + "\n" + lyricLine.getSecondText()
-            } else {
-                lyricsContent = lyricLine.getText()
-            }
-        } else {
-            lyricsContent = "当前没有歌词"
-        }
+	    if (!lyricLine.getSecondText().isEmpty()) {
+	        lyricsContent = lyricLine.getText() + "\n" + lyricLine.getSecondText()
+	    } else {
+	        lyricsContent = lyricLine.getText()
+	    }
         return lyricsContent
     }
 
@@ -400,16 +396,18 @@ public class LyricView {
             if (let Some(currentLyric) <- this.currentLyric) {
                 this.listAdapter.clear()
                 let lyricLines = currentLyric.getLyricList()
-                let first = lyricLines[0].getBeginTime()
-                for (i in 0..this.centerOffsetSize) {
-                    this.listAdapter.addData(LyricLine(" ", "", 0, first))
-                }
-                for (line in lyricLines) {
-                    this.listAdapter.addData(line)
-                }
-                let last = lyricLines[lyricLines.size - 1].getNextTime()
-                for (i in 0..this.centerOffsetSize) {
-                    this.listAdapter.addData(LyricLine(" ", "", last + i, last + i))
+                if(lyricLines.size > 0){
+                    let first = lyricLines[0].getBeginTime()
+                    for (i in 0..this.centerOffsetSize) {
+                        this.listAdapter.addData(LyricLine(" ", "", 0, first))
+                    }
+                    for (line in lyricLines) {
+                        this.listAdapter.addData(line)
+                    }
+                    let last = lyricLines[lyricLines.size - 1].getNextTime()
+                    for (i in 0..this.centerOffsetSize) {
+                        this.listAdapter.addData(LyricLine(" ", "", last + i, last + i))
+                    }
                 }
             } else {
                 this.listAdapter.clear()

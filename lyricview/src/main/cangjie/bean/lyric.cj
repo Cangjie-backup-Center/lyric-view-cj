@@ -11,9 +11,9 @@ public class Lyric {
     private var offset: Int64 = 0
     private var lyricList: ArrayList<LyricLine> = ArrayList<LyricLine>()
 
-    public init(){}
+    protected init(){}
 
-    public init(artist: String, title: String, album: String, by: String, offset: Int64, lyricList: ArrayList<LyricLine>) {
+    protected init(artist: String, title: String, album: String, by: String, offset: Int64, lyricList: ArrayList<LyricLine>) {
         this.artist = artist
         this.title = title
         this.album = album
@@ -40,5 +40,7 @@ public class Lyric {
     public func getLyricList(): ArrayList<LyricLine> {
         return this.lyricList
     }
-
+    public func setLyricList(lyricLines: ArrayList<LyricLine>) {
+        this.lyricList.appendAll(lyricLines);
+    }
 }

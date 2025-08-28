@@ -11,7 +11,7 @@ public class LyricParser <: IParser {
     public func parse(source: String, abilityContext!: ?AbilityContext = Option<AbilityContext>.None): Lyric {
         if(source.isEmpty()) {
             Hilog.error(0x000000,"lyric","The lyrics are empty!")
-            return Lyric()
+            return lyricsEmpty(Lyric());
         }
         let newDatas: Array<String> = source.split('[', removeEmpty: true)
 
@@ -32,7 +32,19 @@ public class LyricParser <: IParser {
                 secondLyric.append(line)
             }
         }
-        return this.parse(firstLyric.toArray(), secondLyric.toArray())
+        var parseLyric = this.parse(firstLyric.toArray(), secondLyric.toArray())
+        if(parseLyric.getLyricList().size <= 0){
+            return lyricsEmpty(parseLyric);
+        }
+        return parseLyric;
+    }
+
+    public func lyricsEmpty(parseLyric: Lyric): Lyric {
+        var lyricLines: ArrayList<LyricLine> = ArrayList<LyricLine>();
+        var lyricLine = LyricLine("当前没有歌词", "", 0, 0);
+        lyricLines.append(lyricLine);
+        parseLyric.setLyricList(lyricLines);
+        return parseLyric;
     }
 
     // Example lyric file:
@@ -47,7 +59,7 @@ public class LyricParser <: IParser {
     public func parse(text: Array<String>): Lyric {
         if(text.size == 0) {
             Hilog.error(0x000000,"lyric","The lyrics are empty!")
-            return Lyric()
+            return lyricsEmpty(Lyric());
         }
         var lyricLines: ArrayList<LyricLine> = ArrayList<LyricLine>()
         var title = ""
@@ -79,6 +91,9 @@ public class LyricParser <: IParser {
                 // parse timeline
                 let timeline: String = spr[0].replace("[", "")
                 let timeStamp: Int64 = this.parseTimeline(timeline)
+                if(spr.size < 2 || timeStamp == -1){
+                    continue
+                }
                  // parse text
                 let text = spr[1].replace("\n", "").replace("\r\n", "").replace("\r", "")
 
