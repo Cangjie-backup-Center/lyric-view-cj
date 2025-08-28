@@ -16,7 +16,7 @@ lyric-view-cj 是一个可关联音乐播放器的自定义歌词组件。
 4. 滑动查看歌词
 5. 设置拖动歌词时选中歌词的字体颜色
 6. 设置拖动歌词时时间线的颜色
-7. 设置拖动歌词时右侧时间字体颜色
+7. 设置拖动歌词时左侧时间字体颜色
 8. 设置播放按钮点击监听器
 9. 设置歌词控件点击监听器
 10. 设置歌词为空时屏幕中央显示的文字，如“暂无歌词”
@@ -377,31 +377,16 @@ public class LyricController {
      * 返回值 AlignMode - 歌词显示模式
      */
     public func getAlignMode(): AlignMode
+    
+     /**
+     * 歌词滚动所触发的定时器逻辑，入参的回调函数，可以返回歌词所滚动的节点
+     *
+     * 返回值 Timer - 定时器对象，用于停止定时器
+     */
+    public func lyricsScrolling(cbFn: (Int64) -> Unit):?Timer
 }
 ```
-#### 1.1.6 LyricHelper 歌词工具类
 
-支持根据媒体播放进度查询当前歌词，可以用于构建自己的单行歌词显示组件。
-
-```
-public class LyricHelper {
-
-    /**
-     * 设置歌词数据。
-     *
-     * 参数 data - 歌词数据
-     */
-    public func setLyricData(data: Lyric)
-
-    /**
-     * 根据媒体播放进度，查询当前的歌词内容，返回当前歌词行文本。
-     *
-     * 参数 position - 媒体播放进度
-     * 返回值 String - 当前歌词行文本
-     */
-    public func getLyric(position: Int64): String
-}
-```
 #### 1.1.3 LyricView
 
 ```cangjie
@@ -415,12 +400,6 @@ public class LyricView {
 
     //  滑动歌词 seek 界面的按钮和文本颜色，默认 0x000000
     @State var seekUIColor: Color
-
-    // 滑动歌词 seek 界面的中间定位线颜色，默认 0x000000           
-    @State var seekLineColor: Color
-
-    // 滑动歌词 seek 样式，默认 listItem            
-    @State var seekUIStyle: String        
 
     // 滑动歌词 seek 回调，返回 true 表示用户消费该事件   
     @State var onSeekAction: (position: Int64) -> Bool         

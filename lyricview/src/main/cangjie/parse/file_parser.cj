@@ -21,26 +21,28 @@ public class FileParser <: IParser {
         var lrcArray = Array<String>()
         if(let Some(context) <- abilityContext) {
             let resourceManager = ResourceManager.getResourceManager(getStageContext(context))
-            let value: Array<UInt8> = resourceManager.getRawFileContent(file)
-            var lrc: String = unsafe { String.fromUtf8Unchecked(value)}
+            try {
+                let value: Array<UInt8> = resourceManager.getRawFileContent(file)
+                var lrc: String = unsafe { String.fromUtf8Unchecked(value)}
 
-            let isCR = lrc.indexOf("\r").isSome() && lrc.indexOf("\n").isNone() // mac
-            let isLF = lrc.indexOf("\n").isSome() && lrc.indexOf("\r").isNone()// unix
-            let isCRLF = lrc.indexOf("\r\n").isSome() // windows
+                let isCR = lrc.indexOf("\r").isSome() && lrc.indexOf("\n").isNone() // mac
+                let isLF = lrc.indexOf("\n").isSome() && lrc.indexOf("\r").isNone()// unix
+                let isCRLF = lrc.indexOf("\r\n").isSome() // windows
 
-            if (isCR) {
-                Hilog.warn(0x000000, "lyric", "isCR mac")
-                lrcArray = lrc.split("\r")
-            } else if (isLF) {
-                Hilog.warn(0x000000, "lyric", "isLF unix")
-                lrcArray = lrc.split("\n")
-            } else if (isCRLF) {
-                Hilog.warn(0x000000, "lyric", "isCRLF windows")
-                lrcArray = lrc.split("\r\n")
-            } else {
-                lrcArray = [lrc]
+                if (isCR) {
+                    lrcArray = lrc.split("\r")
+                } else if (isLF) {
+                    lrcArray = lrc.split("\n")
+                } else if (isCRLF) {
+                    lrcArray = lrc.split("\r\n")
+                } else {
+                    lrcArray = [lrc]
+                }
+                return lrcArray
+            } catch (e: Exception) {
+                let message = e.message
+                Hilog.error(0x000000,"parseFileToString Exception","parseFileToString Exception, message: ${message}.")
             }
-            return lrcArray
         }
         return lrcArray
     }
