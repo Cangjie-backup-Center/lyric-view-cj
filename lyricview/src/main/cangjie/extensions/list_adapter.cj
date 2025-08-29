@@ -13,7 +13,19 @@ public class LyricLineDataSource <: IDataSource<LyricLine> {
     }
 
     public func isEmpty(): Bool {
-        return this.data_.size <= 0
+        if(this.data_.size <= 0){
+            return true;
+        }
+        for (i in 0..this.data_.size) {
+            var line = data_[i]
+            if (!line.getText().trimAscii().isEmpty()) {
+                return false
+            }
+            if (!line.getSecondText().trimAscii().isEmpty()) {
+                return false
+            }
+        }
+        return true
     }
 
     public func getData(index: Int64): LyricLine {

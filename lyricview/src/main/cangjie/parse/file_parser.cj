@@ -20,8 +20,8 @@ public class FileParser <: IParser {
     private func parseFileToString(file: String, abilityContext: ?AbilityContext): Array<String> {
         var lrcArray = Array<String>()
         if(let Some(context) <- abilityContext) {
-            let resourceManager = ResourceManager.getResourceManager(getStageContext(context))
             try {
+                let resourceManager = ResourceManager.getResourceManager(getStageContext(context))
                 let value: Array<UInt8> = resourceManager.getRawFileContent(file)
                 var lrc: String = unsafe { String.fromUtf8Unchecked(value)}
 

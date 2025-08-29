@@ -31,6 +31,9 @@ public class Lyric {
     public func getAlbum(): String {
         return this.album
     }
+    public func setTitle(title:String) {
+        this.title = title
+    }
     public func getBy(): String {
         return this.by
     }

@@ -208,13 +208,15 @@ public class LyricView {
     }
 
     private func getLyricsContent(lyricLine: LyricLine): String {
-        var lyricsContent: String
-	    if (!lyricLine.getSecondText().isEmpty()) {
-	        lyricsContent = lyricLine.getText() + "\n" + lyricLine.getSecondText()
-	    } else {
-	        lyricsContent = lyricLine.getText()
-	    }
-        return lyricsContent
+        if(!this.listAdapter.isEmpty()){
+            if (!lyricLine.getSecondText().isEmpty()) {
+                return lyricLine.getText() + "\n" + lyricLine.getSecondText()
+            } else {
+                return lyricLine.getText()
+            }
+        } else {
+            return this.emptyHint
+        }
     }
 
     @Builder
@@ -373,6 +375,8 @@ public class LyricView {
                     this.centerOffsetSize = Int64(floor((this.h - lineH) / 2.0 / lineH))
                     if (let Some(currentLyric) <- this.currentLyric) {
                         this.loadData(currentLyric)
+                    } else {
+                        this.loadData(Lyric())
                     }
                 }
             )

@@ -12,17 +12,10 @@ lyric-view-cj 是一个可关联音乐播放器的自定义歌词组件。
 
 1. 从文件解析双语歌词
 2. 从文本解析双语歌词
-3. 歌词滚动显示
-4. 滑动查看歌词
-5. 设置拖动歌词时选中歌词的字体颜色
-6. 设置拖动歌词时时间线的颜色
-7. 设置拖动歌词时左侧时间字体颜色
-8. 设置播放按钮点击监听器
-9. 设置歌词控件点击监听器
-10. 设置歌词为空时屏幕中央显示的文字，如“暂无歌词”
-11. 将歌词滚动到指定时间
-12. 滑动歌词触发媒体播放跳转至歌词时间戳位置
-13. 支持自定义样式
+3. 设置拖动歌词时选中歌词的字体颜色
+4. 设置拖动歌词时左侧时间字体颜色
+5. 设置歌词为空时屏幕中央显示的文字，如“暂无歌词”
+6. 支持自定义样式
 
 ### 1.1 主要接口
 
@@ -30,15 +23,6 @@ lyric-view-cj 是一个可关联音乐播放器的自定义歌词组件。
 
 ```
 public open class LyricLine {
-    /**
-     * 单行歌词数据结构
-     *
-     * 参数 text - 第一种语言歌词内容
-     * 参数 secondText - 第二种语言歌词内容
-     * 参数 beginTime - 当前行歌词起始时间戳
-     * 参数 nextTime - 下一行歌词起始时间戳
-     */
-    public init(text: String, secondText: String, beginTime: Int64, nextTime: Int64)}
 
     /**
      * 获取当前行歌词起始时间戳
@@ -82,17 +66,6 @@ public open class LyricLine {
 ```
 public class Lyric {
 
-    /**
-     * 歌词数据结构
-     *
-     * 参数 artist - 艺术家
-     * 参数 title - 	标题
-     * 参数 album - 专辑
-     * 参数 by - 作
-     * 参数 offset - 时间戳偏移量
-     * 参数 lyricList - 歌词行数组
-     */
-    public init(artist: String, title: String, album: String, by: String, offset: Int64, lyricList: ArrayList<LyricLine>) 
     /**
      * 获取歌词艺术家
      *
@@ -210,18 +183,16 @@ public class LyricController {
     
     /**
      * 设置歌词内容，需要通过提供的 LyricParser 或者自定义 IParser 解析歌词。
-     * 将歌词内容设置给监听器
      *
      * 参数 lyric - 歌词
      * 返回值 LyricController - LyricView 组件控制器
      */
-    public func setLyric(lyric: Lyric): LyricController 
+    public func setLyric(lyric: ?Lyric): LyricController 
 
     /**
      * 更新媒体播放进度，组件会自动刷新歌词显示。
-     * 通过更新监听器内容实现
      *
-     * 参数 mediaPosition - 媒体播放进度(单位 ms)
+     * 参数 mediaPosition - 媒体播放进度
      * 返回值 Unit
      */
     public func updatePosition(mediaPosition: Int64): Unit
@@ -293,7 +264,6 @@ public class LyricController {
 
     /**
      * 设置焦点歌词是否加粗，默认 true
-     * 这个属于默认值
      *
      * 参数 isBold - 是否加粗
      * 返回值 LyricController - LyricView 组件控制器
@@ -359,14 +329,14 @@ public class LyricController {
 
     /**
      * 获取无歌词时的提示语
-     * 返回值 String - The hint text when is no lyric to display.
+     * 返回值 String - 提示 没有歌词时显示
      */
     public func getEmptyHint(): String
 
     /**
      * 设置歌词显示模式，目前支持居中显示和居左显示。
      *
-     * 参数 align - 歌词显示模式，默认 left
+     * 参数 align - 歌词显示模式，默认 Center
      * 返回值 LyricController - LyricView 组件控制器
      */
     public func setAlignMode(align: AlignMode): LyricController
@@ -377,17 +347,10 @@ public class LyricController {
      * 返回值 AlignMode - 歌词显示模式
      */
     public func getAlignMode(): AlignMode
-    
-     /**
-     * 歌词滚动所触发的定时器逻辑，入参的回调函数，可以返回歌词所滚动的节点
-     *
-     * 返回值 Timer - 定时器对象，用于停止定时器
-     */
-    public func lyricsScrolling(cbFn: (Int64) -> Unit):?Timer
 }
 ```
 
-#### 1.1.3 LyricView
+#### 1.1.6 LyricView
 
 ```cangjie
 @Component
