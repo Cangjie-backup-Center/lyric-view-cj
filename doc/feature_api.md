@@ -258,7 +258,7 @@ public class LyricController {
 
     /**
      * 获取歌词文本聚焦缩放
-     * 返回值 The scale of focused lyric.
+     * 返回值 - 焦点歌词的比例
      */
     public func getHighlightScale(): Float32 
 
