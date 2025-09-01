@@ -137,7 +137,7 @@ public class LyricController {
      */
     public func setHighlightScale(scale: Float32): LyricController {
         this.highlightScale = scale
-        if(scale < 1.3){
+        if(scale < 0.0){
             this.highlightScale = 1.3
         }
         this.onInvalidated(true)
@@ -178,7 +178,7 @@ public class LyricController {
      */
     public func setLineSpace(lineSpace: Float64): LyricController {
         this.lineSpace = lineSpace
-        if(lineSpace < 16.0){
+        if(lineSpace < 0.0){
             this.lineSpace = 16.0
         }
         this.onInvalidated(true)

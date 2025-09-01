@@ -11,7 +11,7 @@ public class LyricParser <: IParser {
     public func parse(source: String, abilityContext!: ?AbilityContext = Option<AbilityContext>.None): Lyric {
         if(source.isEmpty()) {
             Hilog.error(0x000000,"lyric","The lyrics are empty!")
-            return lyricsEmpty(Lyric());
+            return Lyric();
         }
         let newDatas: Array<String> = source.split('[', removeEmpty: true)
 
@@ -32,19 +32,7 @@ public class LyricParser <: IParser {
                 secondLyric.append(line)
             }
         }
-        var parseLyric = this.parse(firstLyric.toArray(), secondLyric.toArray())
-        if(parseLyric.getLyricList().size <= 0){
-            return lyricsEmpty(parseLyric);
-        }
-        return parseLyric;
-    }
-
-    public func lyricsEmpty(parseLyric: Lyric): Lyric {
-        var lyricLines: ArrayList<LyricLine> = ArrayList<LyricLine>();
-        var lyricLine = LyricLine("当前没有歌词", "", 0, 0);
-        lyricLines.append(lyricLine);
-        parseLyric.setLyricList(lyricLines);
-        return parseLyric;
+        return this.parse(firstLyric.toArray(), secondLyric.toArray());
     }
 
     // Example lyric file:
@@ -59,7 +47,7 @@ public class LyricParser <: IParser {
     public func parse(text: Array<String>): Lyric {
         if(text.size == 0) {
             Hilog.error(0x000000,"lyric","The lyrics are empty!")
-            return lyricsEmpty(Lyric());
+            return Lyric();
         }
         var lyricLines: ArrayList<LyricLine> = ArrayList<LyricLine>()
         var title = ""
@@ -95,7 +83,7 @@ public class LyricParser <: IParser {
                     continue
                 }
                  // parse text
-                let text = spr[1].replace("\n", "").replace("\r\n", "").replace("\r", "")
+                let text = spr[1].replace("\n", "").replace("\r", "")
 
                 let lyricLine = LyricLine(text, "", timeStamp - offset, -1)
                 lyricLines.append(lyricLine)
@@ -112,35 +100,37 @@ public class LyricParser <: IParser {
             }
         }
         let result = Lyric(artist, title, album, by, offset, lyricLines)
-
-
-
         return result
     }
 
     public func parse(mainLyric: Array<String>, secondLyric: Array<String>): Lyric {
-        if(mainLyric.size == 0 && secondLyric.size == 0) {
-            Hilog.error(0x000000, "lyric","There is no lyrics information!")
-        }
-        let firstLy: Lyric = this.parse(mainLyric)
-        let secondLy: Lyric = this.parse(secondLyric)
-        let firstLrcText: ArrayList<LyricLine> = firstLy.getLyricList()
-        let secondLrcText: ArrayList<LyricLine> = secondLy.getLyricList()
+        try {
+            if(mainLyric.size == 0 && secondLyric.size == 0) {
+                Hilog.error(0x000000, "lyric","There is no lyrics information!")
+            }
+            let firstLy: Lyric = this.parse(mainLyric)
+            let secondLy: Lyric = this.parse(secondLyric)
+            let firstLrcText: ArrayList<LyricLine> = firstLy.getLyricList()
+            let secondLrcText: ArrayList<LyricLine> = secondLy.getLyricList()
 
-        if(firstLrcText.size != 0 && secondLrcText.size != 0) {
-            for(firstLrcEntry in firstLrcText) {
-                for(secondLrcEntry in secondLrcText) {
-                    if(firstLrcEntry.getBeginTime() == secondLrcEntry.getBeginTime()) {
-                        firstLrcEntry.setSecondText(secondLrcEntry.getText())
-                        break
+            if(firstLrcText.size != 0 && secondLrcText.size != 0) {
+                for(firstLrcEntry in firstLrcText) {
+                    for(secondLrcEntry in secondLrcText) {
+                        if(firstLrcEntry.getBeginTime() == secondLrcEntry.getBeginTime()) {
+                            firstLrcEntry.setSecondText(secondLrcEntry.getText())
+                            break
+                        }
                     }
                 }
             }
+            let result: Lyric = Lyric(firstLy.getArtist(), firstLy.getTitle(), firstLy.getAlbum(), firstLy.getBy(), firstLy.getOffset(), firstLrcText)
+
+            return result
+       } catch (e: Exception) {
+            let message = e.message
+            Hilog.error(0x000000,"parse parse Exception","parse parse Exception, message: ${message}.")
         }
-
-        let result: Lyric = Lyric(firstLy.getArtist(), firstLy.getTitle(), firstLy.getAlbum(), firstLy.getBy(), firstLy.getOffset(), firstLrcText)
-
-        return result
+        return Lyric()
     }
 
     private func parseIdTag(line: String): String {
@@ -153,7 +143,6 @@ public class LyricParser <: IParser {
     private func parseTimeline(timeString: String): Int64 {
         // 00:00.50
         if(!timeString.contains(":")) {
-            Hilog.error(0x000000,"lyric","The lyrics format is not standardized.")
             return -1
         }
         let timeStringList: Array<String> = timeString.split(':')
@@ -162,6 +151,9 @@ public class LyricParser <: IParser {
         let secondStrings: String = timeStringList[1] //00.50
         let secondStringList: Array<String> = secondStrings.split(".")
         let secondString: String = secondStringList[0] //00
+        if(secondStringList.size < 2){
+            return -1;
+        }
         let millionSecondString: String = secondStringList[1] //50
         let seconds: Int64 = Int64.parse(secondString)
         let millionSecond = Int64.parse(millionSecondString)
