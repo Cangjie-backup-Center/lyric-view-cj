@@ -44,6 +44,6 @@ public class Lyric {
         return this.lyricList
     }
     public func setLyricList(lyricLines: ArrayList<LyricLine>) {
-        this.lyricList.appendAll(lyricLines);
+        this.lyricList.add(all: lyricLines);
     }
 }

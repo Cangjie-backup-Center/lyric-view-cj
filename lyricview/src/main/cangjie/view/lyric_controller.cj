@@ -4,6 +4,7 @@
 package lyricview.view
 
 import ohos.state_macro_manage.*
+import ohos.concurrency.launch
 
 let DEFAULT_LINE_SPACE: Float64 = 16.0
 let DEFAULT_TEXT_SIZE: Float64 = 18.0
@@ -269,22 +270,6 @@ public class LyricController {
         return this.alignMode
     }
 
-    public func getMediaPositionT(): Int64 {
-        return this.mediaPositionT
-    }
-
-    public func setMediaPositionT(timerInstance: Int64): LyricController {
-        this.mediaPositionT = timerInstance
-        return this
-    }
-
-    /**
-     * The callback function writes the progress bar time.
-     */
-    public func cbFn(): Unit {
-        getMediaPositionT()
-    }
-
     /**
      * Timer processing lyrics scrolling.
      */
@@ -292,20 +277,27 @@ public class LyricController {
         this.mediaPositionT = 0
         this.timerInstance = Timer.repeat(Duration.Zero, 1 * Duration.second,
             {
-                => spawn(Main) {
-                    this.mediaPositionT += 1000
-                    updatePosition(this.mediaPositionT)
-                    let endDuration = if (this.lyric.isNone()) {
-                        this.emptyDuration
-                    } else {
-                        getLyric().getOrThrow().getLyricList()[getLyric().getOrThrow().getLyricList().size - 1].getBeginTime()
+                =>
+                    launch {
+                        this.mediaPositionT += 1000
+                        Hilog.error(0x000001, "--lyricsScrolling--","--lyricsScrolling mediaPositionT: ${this.mediaPositionT},-1")
+                        updatePosition(this.mediaPositionT)
+                        let endDuration = if (this.lyric.isNone()) {
+                            this.emptyDuration
+                        } else {
+                            getLyric().getOrThrow().getLyricList()[getLyric().getOrThrow().getLyricList().size - 1].getBeginTime()
+                        }
+                        Hilog.error(0x000001, "--lyricsScrolling--","--lyricsScrolling emptyDuration: ${endDuration},-2")
+                        if (this.mediaPositionT >= endDuration + 1000) {
+                            Hilog.error(0x000001, "--lyricsScrolling--","--lyricsScrolling emptyDuration,-3")
+                            this.timerInstance.getOrThrow().cancel()
+                        }
+                        Hilog.error(0x000001, "--lyricsScrolling--","--lyricsScrolling mediaPositionT: ${this.mediaPositionT},-4")
+                        Hilog.error(0x000001, "--lyricsScrolling--","---------------------------------------------------------------------------\n")
+                        cbFn(this.mediaPositionT)
                     }
-                    if (this.mediaPositionT >= endDuration + 1000) {
-                        this.timerInstance.getOrThrow().cancel()
-                    }
-                    cbFn(this.mediaPositionT)
-                }
             })
+        
         return this.timerInstance
     }
 }

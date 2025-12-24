@@ -5,7 +5,6 @@ package lyricview.extensions
 
 internal import std.math.*
 internal import std.collection.ArrayList
-internal import std.convert.Parsable
 
 internal import ohos.component.*
 

@@ -9,6 +9,8 @@ public open class LyricLine {
     var beginTime: Int64 = 0
     var nextTime : Int64 = 0
 
+    public LyricLine(){}
+
     /**
      * @param text The text of lyric line.
      * @param beginTime The begin timestamp of this lyric line.

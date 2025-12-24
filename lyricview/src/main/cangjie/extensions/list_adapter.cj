@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package lyricview.extensions
+import ohos.hilog.Hilog
 
 public class LyricLineDataSource <: IDataSource<LyricLine> {
     public LyricLineDataSource(let data_: ArrayList<LyricLine>) {}
@@ -37,14 +38,14 @@ public class LyricLineDataSource <: IDataSource<LyricLine> {
     }
 
     public func addData(data: LyricLine, autoFlush!: Bool = true) {
-        return data_.append(data)
+        return data_.add(data)
         if (autoFlush) {
             this.notifyDataAdd(this.data_.size - 1)
         }
     }
 
     public func addDataWithIndex(data: LyricLine, index: Int64, autoFlush!: Bool = true) {
-        data_.insert(index, data)
+        data_.add(data, at: index)
         if (autoFlush) {
             this.notifyDataAdd(index)
         }
@@ -72,7 +73,7 @@ public class LyricLineDataSource <: IDataSource<LyricLine> {
         }
 
         if (index >= 0) {
-            this.data_.remove(index)
+            this.data_.remove(at: index)
             if (autoFlush) {
                 this.notifyDataDelete(index)
             }

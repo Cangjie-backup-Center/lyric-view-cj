@@ -7,7 +7,6 @@ internal import ohos.hilog.Hilog
 internal import lyricview.bean.*
 internal import std.sync.*
 internal import std.math.*
-internal import std.time.*
 internal import ohos.component.*
 internal import ohos.state_manage.*
 
@@ -18,6 +17,7 @@ public enum AlignMode  {
     | Center
 
     public func toString(): String {
+        Hilog.info(0x000001, "-----AlignMode-toString-----", "-----AlignMode-toString------")
         match (this) {
             case Left => "Left"
             case Center => "Center"
