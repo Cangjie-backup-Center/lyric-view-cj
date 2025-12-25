@@ -7,7 +7,6 @@ internal import ohos.hilog.Hilog
 internal import lyricview.bean.*
 internal import std.sync.*
 internal import std.math.*
-internal import std.time.*
 internal import ohos.component.*
 internal import ohos.state_manage.*
 

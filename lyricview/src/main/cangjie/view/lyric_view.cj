@@ -3,37 +3,20 @@
  */
 package lyricview.view
 
-internal import ohos.base.AppLog
 internal import ohos.base.LengthProp
-internal import ohos.component.Column
 internal import ohos.component.Row
 internal import ohos.component.ViewBuilder
-internal import ohos.component.Button
-internal import ohos.component.If
 internal import ohos.component.Text
 internal import ohos.component.CustomView
-internal import ohos.component.CJEntry
-internal import ohos.component.loadNativeView
 internal import ohos.state_manage.SubscriberManager
 internal import ohos.state_manage.ObservedProperty
 internal import ohos.state_manage.LocalStorage
-import ohos.state_macro_manage.Entry
 import ohos.state_macro_manage.Component
 import ohos.state_macro_manage.State
-import ohos.state_macro_manage.r
 import ohos.component.Stack
-import ohos.hilog.Hilog
-import std.math.*
-import lyricview.bean.*
 import lyricview.extensions.LyricLineDataSource
-import std.collection.*
-import ohos.component.*
-import ohos.base.*
-import std.core.Error
-import lyricview.*
-import cj_res_lyricview.app
 import ohos.state_macro_manage.Builder
-import ohos.system_date_time.*
+import ohos.system_date_time.SystemDateTime
 
 @Component
 public class LyricView {
@@ -58,8 +41,8 @@ public class LyricView {
     var h: Float64 = 0.0 // the height of this view.
     @State
     var currentIndex: Int64 = 0
-    @State
-    var isLyricEmpty: Bool = true
+    @State var isLyricEmpty: Bool = true
+    @State var isSeekLine: Bool = false
     @State
     var textSize: Float64 = 16.0
     @State
@@ -124,7 +107,7 @@ public class LyricView {
         }
     }
 
-    public func aboutToAppear() {
+    public func aboutToAppear(): Unit {
         this.controller.onDataChangedListener = this.onDataChangedListener
         this.controller.onPositionChangedListener = {
             mediaPosition => this.onPositionChanged(mediaPosition)
@@ -133,7 +116,7 @@ public class LyricView {
         this.getAttrFromController()
     }
 
-    public func aboutToDisappear() {
+    public func aboutToDisappear(): Unit {
         if (!this.loadTimeout.isNone()) {
             this.loadTimeout.getOrThrow().cancel();
         }
@@ -284,7 +267,7 @@ public class LyricView {
                                         this.handleSeekAction();
                                     }
                                 }
-                            })
+                            }).id("onClick_listItem")
                 },
                 keyGeneratorFunc: {
                     item: LyricLine, index: Int64 =>
@@ -338,15 +321,15 @@ public class LyricView {
                         )
                         case _ => Hilog.info(0x000001, "-----TouchType.Unknown", "-----TouchType.Unknown")
                     }
-                })
+                }).id("onTouch_event")
     }
 
     @Builder
     private func seekLine() {
         Row() {
             Stack().height(1).layoutWeight(1).backgroundColor(this.seekLineColor).margin(left: 8, right: 8)
-        }
-            .visibility(if (this.enableSeek && this.isUserTouching) {
+        }.visibility(
+            if (this.enableSeek && this.isUserTouching) {
                 Visibility.Visible
             } else {
                 Visibility.Hidden
@@ -362,6 +345,9 @@ public class LyricView {
                 this.emptyView()
             } else {
                 this.lyricListView()
+            }
+            if(this.isSeekLine) {
+                this.seekLine()
             }
         }
             .width(100.percent)

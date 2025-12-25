@@ -27,9 +27,9 @@ public class LyricParser <: IParser {
 
             if(timeline != tempTime ) {
                 tempTime = timeline
-                firstLyric.append(line)
+                firstLyric.add(line)
             } else {
-                secondLyric.append(line)
+                secondLyric.add(line)
             }
         }
         return this.parse(firstLyric.toArray(), secondLyric.toArray());
@@ -86,7 +86,7 @@ public class LyricParser <: IParser {
                 let text = spr[1].replace("\n", "").replace("\r", "")
 
                 let lyricLine = LyricLine(text, "", timeStamp - offset, -1)
-                lyricLines.append(lyricLine)
+                lyricLines.add(lyricLine)
 
             }
         }
