@@ -5,8 +5,8 @@ package ohos_app_cangjie_entry.pages
 
 import ohos.state_macro_manage.*
 import ohos.component.*
-import cj_res_entry.app
 import std.collection.ArrayList
+import ohos.router.Router
 
 @Entry
 @Component
@@ -29,6 +29,7 @@ class LyricViewTestCase {
     private var timerInstance: ?Timer = None
 
     protected func aboutToAppear():Unit {
+        Router.getParams()
         this.lyricController
             .setTextSize(18.0)
             .setCacheSize(4)

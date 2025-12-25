@@ -31,7 +31,7 @@ public class Lyric {
     public func getAlbum(): String {
         return this.album
     }
-    public func setTitle(title:String) {
+    public func setTitle(title:String): Unit {
         this.title = title
     }
     public func getBy(): String {
@@ -43,7 +43,7 @@ public class Lyric {
     public func getLyricList(): ArrayList<LyricLine> {
         return this.lyricList
     }
-    public func setLyricList(lyricLines: ArrayList<LyricLine>) {
-        this.lyricList.appendAll(lyricLines);
+    public func setLyricList(lyricLines: ArrayList<LyricLine>): Unit {
+        this.lyricList.add(all: lyricLines);
     }
 }

@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package lyricview.extensions
+import ohos.hilog.Hilog
 
 public class LyricLineDataSource <: IDataSource<LyricLine> {
     public LyricLineDataSource(let data_: ArrayList<LyricLine>) {}
@@ -36,34 +37,34 @@ public class LyricLineDataSource <: IDataSource<LyricLine> {
         return data_
     }
 
-    public func addData(data: LyricLine, autoFlush!: Bool = true) {
-        return data_.append(data)
+    public func addData(data: LyricLine, autoFlush!: Bool = true): Unit {
+        return data_.add(data)
         if (autoFlush) {
             this.notifyDataAdd(this.data_.size - 1)
         }
     }
 
-    public func addDataWithIndex(data: LyricLine, index: Int64, autoFlush!: Bool = true) {
-        data_.insert(index, data)
+    public func addDataWithIndex(data: LyricLine, index: Int64, autoFlush!: Bool = true): Unit {
+        data_.add(data, at: index)
         if (autoFlush) {
             this.notifyDataAdd(index)
         }
     }
 
-    public func addDataList(list: Array<LyricLine>, autoFlush!: Bool = true) {
+    public func addDataList(list: Array<LyricLine>, autoFlush!: Bool = true): Unit {
         for(i in list) {
             this.addData(i, autoFlush: autoFlush)
         }
     }
 
-    public func clear(autoFlush!: Bool = true) {
+    public func clear(autoFlush!: Bool = true): Unit {
         data_.clear()
         if (autoFlush) {
             this.notifyDataReload()
         }
     }
 
-    public func removeData(data: LyricLine, autoFlush!: Bool = true) {
+    public func removeData(data: LyricLine, autoFlush!: Bool = true): Unit {
         var index: Int64 = 0
         for(i in 0..data_.size) {
             if(data_[i].toString() == data.toString()) {
@@ -72,24 +73,24 @@ public class LyricLineDataSource <: IDataSource<LyricLine> {
         }
 
         if (index >= 0) {
-            this.data_.remove(index)
+            this.data_.remove(at: index)
             if (autoFlush) {
                 this.notifyDataDelete(index)
             }
         }
     }
 
-    public func notifyDataAdd(index: Int64) {
+    public func notifyDataAdd(index: Int64): Unit {
         let listener: DataChangeListener = listenerOp.getOrThrow()
         listener.onDataAdd(index)
     }
 
-    public func notifyDataDelete(index: Int64) {
+    public func notifyDataDelete(index: Int64): Unit {
         let listener: DataChangeListener = listenerOp.getOrThrow()
         listener.onDataDelete(index)
     }
 
-    public func notifyDataReload() {
+    public func notifyDataReload(): Unit {
         if(!listenerOp.isNone()){
             let listener: DataChangeListener = listenerOp.getOrThrow()
             listener.onDataReloaded()
